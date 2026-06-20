@@ -41,18 +41,6 @@ namespace Silent_Voice.Controllers
             }
         }
 
-        [HttpPost("confirm-email-fixed-otp")]
-        public async Task<IActionResult> ConfirmEmailFixedOtp(ConfirmEmailDto dto)
-        {
-            try
-            {
-                return Ok(await _authService.ConfirmEmailFOAsync(dto));
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
 
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)

@@ -42,8 +42,7 @@ namespace Silent_Voice.Services.Implementations
                     throw new Exception("Email already registered but not confirmed. Please check your email for OTP or request a new one.");
             }
 
-            var otp = "123456";
-            //var otp = GenerateOtp();
+            var otp = GenerateOtp();
 
             var user = new Models.AppUser
             {
@@ -110,44 +109,6 @@ namespace Silent_Voice.Services.Implementations
                 Message = "Email confirmed successfully! You are now logged in."
             };
         }
-
-        public async Task<AuthResponseDto> ConfirmEmailFOAsync(ConfirmEmailDto dto)
-        {
-            var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Email == dto.Email);
-
-            if (user == null)
-                throw new Exception("User not found.");
-
-            if (user.IsEmailConfirmed)
-                throw new Exception("Email already confirmed. Please login.");
-
-            if (user.EmailConfirmationOtp != dto.Otp)
-                throw new Exception("Invalid OTP.");
-
-            if (user.EmailOtpExpiry < DateTime.UtcNow)
-                throw new Exception("OTP has expired. Please request a new one.");
-
-            user.IsEmailConfirmed = true;
-            user.EmailConfirmationOtp = null;
-            user.EmailOtpExpiry = null;
-            user.LastLoginAt = DateTime.UtcNow;
-
-            await _context.SaveChangesAsync();
-
-            var token = _jwtHelper.GenerateToken(user);
-
-            return new AuthResponseDto
-            {
-                UserID = user.UserID,
-                FName = user.FName,
-                LName = user.LName,
-                Email = user.Email,
-                Token = token,
-                Message = "Email confirmed successfully! You are now logged in."
-            };
-        }
-
 
        
         public async Task<AuthResponseDto> LoginAsync(LoginDto dto)

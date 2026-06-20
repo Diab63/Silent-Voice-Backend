@@ -1,17 +1,60 @@
 # Visual Studio
 .vs/
-bin/
-obj/
+**/bin/
+**/obj/
 *.user
 *.suo
 
-# Appsettings (do not commit secrets)
-appsettings.json
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# Build results
+*.dll
+*.exe
+*.log
+*.vsix
+*.nupkg
+
+# NuGet
+**/packages/
+*.nupkg
+
+# Local user-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ASP.NET Core
 appsettings.*.json
+secrets.json
 
-# Local secrets
-Properties/launchSettings.json
-secrets.json      
+# EF Core Migrations
+dotnet-ef
 
-# Audio files
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# Audio storage
+Storage/Audio/
 *.wav
+
+# Test results
+TestResults/
+*.trx
+
+# GitHub workflows cache
+.github/workflows/*
+
+# Ignore published output
+publish/
+
+# Coverage
+coverage/
+coverage.*
+

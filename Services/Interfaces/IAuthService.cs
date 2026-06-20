@@ -6,7 +6,6 @@ namespace Silent_Voice.Services.Interfaces
     {
         Task<AuthResponseDto> RegisterAsync(RegisterDto dto);
         Task<AuthResponseDto> ConfirmEmailAsync(ConfirmEmailDto dto);
-        Task<AuthResponseDto> ConfirmEmailFOAsync(ConfirmEmailDto dto);
         Task<AuthResponseDto> LoginAsync(LoginDto dto);
         Task<string> ForgotPasswordAsync(ForgotPasswordDto dto);
         Task<string> ResendEmailConfirmationOtpAsync(ResendEmailDto dto);
