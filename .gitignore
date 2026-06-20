@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Appsettings (do not commit secrets)
+appsettings.json
+appsettings.*.json
+
+# Local secrets
+Properties/launchSettings.json
+secrets.json      
+
+# Audio files
+*.wav
